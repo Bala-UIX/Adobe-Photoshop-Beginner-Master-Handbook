@@ -1,0 +1,2377 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Adobe Photoshop Beginner Master Handbook</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800" rel="stylesheet">
+<style>
+  :root {
+    --bg-primary: #f5f6f8;
+    --bg-secondary: #ffffff;
+    --bg-card: #ffffff;
+    --bg-card-hover: #f0f4ff;
+    --border: #e2e5ee;
+    --border-accent: #c8cfe0;
+    --accent-blue: #1a6fd4;
+    --accent-purple: #7c3aed;
+    --accent-orange: #ea6c00;
+    --accent-green: #0e9e6a;
+    --accent-pink: #d63b8a;
+    --accent-yellow: #b45309;
+    --text-primary: #0f1117;
+    --text-secondary: #3d4455;
+    --text-muted: #7a8099;
+    --text-code: #1a6fd4;
+    --gradient-title: linear-gradient(135deg, #1a6fd4, #7c3aed, #ea6c00);
+    --radius: 10px;
+    --radius-lg: 16px;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Poppins', sans-serif;
+    background: var(--bg-primary);
+    color: var(--text-primary);
+    line-height: 1.75;
+    font-size: 17px;
+  }
+
+  /* SCROLLBAR */
+  ::-webkit-scrollbar { width: 6px; }
+  ::-webkit-scrollbar-track { background: var(--bg-primary); }
+  ::-webkit-scrollbar-thumb { background: var(--border-accent); border-radius: 3px; }
+
+  /* SIDEBAR NAV */
+  .sidebar {
+    position: fixed;
+    top: 0; left: 0;
+    width: 260px;
+    height: 100vh;
+    background: var(--bg-secondary);
+    border-right: 1px solid var(--border);
+    overflow-y: auto;
+    z-index: 100;
+    padding: 0 0 32px;
+  }
+
+  .sidebar-logo {
+    padding: 24px 20px 20px;
+    border-bottom: 1px solid var(--border);
+    margin-bottom: 12px;
+  }
+
+  .sidebar-logo .ps-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 40px; height: 40px;
+    background: linear-gradient(135deg, #0066cc, #0099ff);
+    border-radius: 10px;
+    font-family: 'Poppins', sans-serif;
+    font-weight: 800;
+    font-size: 16px;
+    color: #fff;
+    margin-bottom: 10px;
+    letter-spacing: -0.5px;
+  }
+
+  .sidebar-logo h2 {
+    font-family: 'Poppins', sans-serif;
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--text-primary);
+    line-height: 1.3;
+  }
+
+  .sidebar-logo p {
+    font-size: 11px;
+    color: var(--text-muted);
+    margin-top: 2px;
+  }
+
+  .nav-section-label {
+    font-family: 'Poppins', sans-serif;
+    font-size: 10px;
+    font-weight: 500;
+    color: var(--text-muted);
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    padding: 12px 20px 6px;
+  }
+
+  .sidebar nav a {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 9px 20px;
+    color: var(--text-secondary);
+    text-decoration: none;
+    font-size: 14.5px;
+    font-weight: 400;
+    transition: all 0.2s;
+    border-left: 2px solid transparent;
+  }
+
+  .sidebar nav a:hover {
+    color: var(--text-primary);
+    background: rgba(79,156,249,0.06);
+    border-left-color: var(--accent-blue);
+  }
+
+  .sidebar nav a .nav-num {
+    font-family: 'Poppins', sans-serif;
+    font-size: 10px;
+    color: var(--text-muted);
+    min-width: 20px;
+  }
+
+  /* MAIN CONTENT */
+  .main {
+    margin-left: 260px;
+    min-height: 100vh;
+  }
+
+  /* HERO HEADER */
+  .hero {
+    background: linear-gradient(135deg, #eef3ff 0%, #f8f5ff 50%, #fff7f0 100%);
+    border-bottom: 1px solid var(--border);
+    padding: 64px 60px 56px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero::before {
+    content: '';
+    position: absolute;
+    top: -120px; right: -120px;
+    width: 500px; height: 500px;
+    background: radial-gradient(circle, rgba(26,111,212,0.07) 0%, transparent 60%);
+    pointer-events: none;
+  }
+
+  .hero::after {
+    content: '';
+    position: absolute;
+    bottom: -80px; left: 40%;
+    width: 350px; height: 350px;
+    background: radial-gradient(circle, rgba(124,58,237,0.05) 0%, transparent 60%);
+    pointer-events: none;
+  }
+
+  .hero-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: rgba(26,111,212,0.1);
+    border: 1px solid rgba(26,111,212,0.2);
+    border-radius: 50px;
+    padding: 4px 14px;
+    font-size: 13px;
+    color: var(--accent-blue);
+    font-weight: 500;
+    margin-bottom: 20px;
+    font-family: 'Poppins', sans-serif;
+  }
+
+  .hero h1 {
+    font-family: 'Poppins', sans-serif;
+    font-size: clamp(32px, 5vw, 52px);
+    font-weight: 800;
+    background: var(--gradient-title);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    line-height: 1.15;
+    max-width: 700px;
+    margin-bottom: 12px;
+    letter-spacing: -1px;
+  }
+
+  .hero-sub {
+    font-size: 17px;
+    color: var(--text-secondary);
+    max-width: 500px;
+    margin-bottom: 28px;
+  }
+
+  .hero-meta {
+    display: flex;
+    gap: 20px;
+    flex-wrap: wrap;
+  }
+
+  .hero-meta-item {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 13px;
+    color: var(--text-muted);
+  }
+
+  .hero-meta-item .dot {
+    width: 6px; height: 6px;
+    border-radius: 50%;
+    background: var(--accent-green);
+  }
+
+  /* AUDIENCE TAGS */
+  .audience-section {
+    padding: 32px 60px;
+    background: var(--bg-secondary);
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    align-items: center;
+  }
+
+  .audience-label {
+    font-size: 12px;
+    color: var(--text-muted);
+    font-family: 'Poppins', sans-serif;
+    margin-right: 4px;
+  }
+
+  .tag {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 4px 12px;
+    font-size: 12px;
+    color: var(--text-secondary);
+    font-weight: 500;
+  }
+
+  /* CONTENT AREA */
+  .content {
+    padding: 48px 60px;
+    max-width: 2000px;
+  }
+
+  /* CHAPTERS */
+  .chapter {
+    margin-bottom: 64px;
+    animation: fadeUp 0.4s ease both;
+  }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(16px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .chapter-header {
+    display: flex;
+    align-items: flex-start;
+    gap: 16px;
+    margin-bottom: 28px;
+    padding-bottom: 20px;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .chapter-num {
+    font-family: 'Poppins', sans-serif;
+    font-size: 12px;
+    font-weight: 500;
+    color: var(--accent-blue);
+    background: rgba(26,111,212,0.1);
+    border: 1px solid rgba(26,111,212,0.2);
+    padding: 3px 10px;
+    border-radius: 4px;
+    white-space: nowrap;
+    margin-top: 4px;
+  }
+
+  .chapter-title {
+    font-family: 'Poppins', sans-serif;
+    font-size: 26px;
+    font-weight: 700;
+    color: var(--text-primary);
+    letter-spacing: -0.5px;
+    line-height: 1.2;
+  }
+
+  .chapter-emoji {
+    font-size: 24px;
+    margin-right: 6px;
+  }
+
+  /* SECTION HEADINGS */
+  h3.section-title {
+    font-family: 'Poppins', sans-serif;
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--text-primary);
+    margin: 28px 0 14px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  h3.section-title::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: var(--border);
+    margin-left: 8px;
+  }
+
+  h4.sub-title {
+    font-family: 'Poppins', sans-serif;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--accent-purple);
+    margin: 20px 0 10px;
+    letter-spacing: 0.3px;
+  }
+
+  /* PARAGRAPHS & LISTS */
+  p {
+    color: var(--text-secondary);
+    margin-bottom: 14px;
+    font-weight: 300;
+  }
+
+  ul, ol {
+    padding-left: 20px;
+    margin-bottom: 16px;
+  }
+
+  ul li, ol li {
+    color: var(--text-secondary);
+    margin-bottom: 6px;
+    font-weight: 300;
+  }
+
+  /* TABLES */
+  .table-wrap {
+    overflow-x: auto;
+    margin: 16px 0 28px;
+    border-radius: var(--radius);
+    border: 1px solid var(--border);
+  }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 15.5px;
+  }
+
+  thead tr {
+    background: rgba(79,156,249,0.08);
+  }
+
+  th {
+    font-family: 'Poppins', sans-serif;
+    font-size: 11px;
+    font-weight: 500;
+    color: var(--accent-blue);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    padding: 12px 16px;
+    text-align: left;
+    border-bottom: 1px solid var(--border);
+  }
+
+  td {
+    padding: 12px 16px;
+    border-bottom: 1px solid var(--border);
+    color: var(--text-secondary);
+    font-weight: 300;
+    vertical-align: top;
+   background: var(--bg-secondary);
+  }
+
+  tr:last-child td { border-bottom: none; }
+
+  tr:hover td {
+    background: rgba(255,255,255,0.02);
+    color: var(--text-primary);
+  }
+
+  td:first-child {
+    font-weight: 500;
+    color: var(--text-primary);
+  }
+
+  /* CALLOUT BOXES */
+  .callout {
+    border-radius: var(--radius);
+    padding: 16px 20px;
+    margin: 20px 0;
+    border-left: 3px solid;
+    font-size: 14px;
+  }
+
+  .callout-tip {
+    background: rgba(26,111,212,0.06);
+    border-color: var(--accent-blue);
+  }
+
+  .callout-tip .callout-label {
+    color: var(--accent-blue);
+    font-family: 'Poppins', sans-serif;
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    margin-bottom: 6px;
+  }
+
+  .callout-warning {
+    background: rgba(234,108,0,0.06);
+    border-color: var(--accent-orange);
+  }
+
+  .callout-warning .callout-label {
+    color: var(--accent-orange);
+    font-family: 'Poppins', sans-serif;
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    margin-bottom: 6px;
+  }
+
+  .callout-success {
+    background: rgba(14,158,106,0.06);
+    border-color: var(--accent-green);
+  }
+
+  .callout-success .callout-label {
+    color: var(--accent-green);
+    font-family: 'Poppins', sans-serif;
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    margin-bottom: 6px;
+  }
+
+  .callout p { margin: 0; color: var(--text-secondary); }
+
+  /* TOOL CARDS */
+  .tool-category-header {
+    font-family: 'Poppins', sans-serif;
+    font-size: 11px;
+    font-weight: 500;
+    color: var(--accent-blue);
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    padding: 8px 14px;
+    background: rgba(79,156,249,0.08);
+    border: 1px solid var(--border);
+    border-radius: var(--radius) var(--radius) 0 0;
+    margin-top: 32px;
+    border-bottom: none;
+  }
+
+  .tool-cards-group {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+    background: var(--bg-secondary);
+    border: 1px solid var(--border);
+
+    border-radius: 0 0 var(--radius) var(--radius);
+    overflow: hidden;
+    margin-bottom: 8px;
+  }
+
+  .tool-card {
+    background: var(--bg-card);
+    padding: 20px;
+    transition: background 0.2s;
+   border: 1px solid var(--border);
+   border-left: none;
+   border-top: none;
+  }
+
+  .tool-card:hover {
+    background: rgba(0,0,0,0.02);
+   }
+
+  .tool-card-header {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 10px;
+  }
+
+  .tool-emoji { font-size: 20px; }
+
+  .tool-name {
+    font-family: 'Poppins', sans-serif;
+    font-size: 15.5px;
+    font-weight: 700;
+    color: var(--text-primary);
+  }
+
+  .tool-shortcut {
+    margin-left: auto;
+    background: var(--bg-secondary);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    padding: 2px 8px;
+    font-family: 'Poppins', sans-serif;
+    font-size: 12px;
+    color: var(--accent-yellow);
+    font-weight: 500;
+  }
+
+  .tool-purpose {
+    font-size: 14px;
+    color: var(--text-secondary);
+    margin-bottom: 8px;
+    font-weight: 300;
+  }
+
+  .tool-detail {
+    font-size: 13.5px;
+    color: var(--text-muted);
+    font-style: italic;
+  }
+
+  .tool-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px;
+    margin-top: 8px;
+  }
+
+  .tool-tag {
+    background: rgba(124,58,237,0.08);
+    border: 1px solid rgba(124,58,237,0.18);
+    color: var(--accent-purple);
+    font-size: 12px;
+    padding: 2px 8px;
+    border-radius: 4px;
+    font-family: 'Poppins', sans-serif;
+  }
+
+  /* DESIGN STYLE TABLE */
+  .settings-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1px;
+    background: var(--border);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    overflow: hidden;
+    margin: 16px 0;
+  }
+
+  .settings-cell {
+    background: var(--bg-card);
+    padding: 14px 18px;
+  }
+
+  .settings-cell:hover { background: var(--bg-card-hover); }
+
+  .settings-key {
+    font-family: 'Poppins', sans-serif;
+    font-size: 11px;
+    color: var(--text-muted);
+    letter-spacing: 0.5px;
+    margin-bottom: 4px;
+    text-transform: uppercase;
+  }
+
+  .settings-val {
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--text-primary);
+  }
+
+  /* WORKFLOW STEPS */
+  .workflow-steps {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+    margin: 20px 0;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    overflow: hidden;
+  }
+
+  .workflow-step {
+    display: flex;
+    align-items: flex-start;
+    gap: 16px;
+    padding: 16px 20px;
+    background: var(--bg-card);
+    border-bottom: 1px solid var(--border);
+    transition: background 0.2s;
+  }
+
+  .workflow-step:last-child { border-bottom: none; }
+  .workflow-step:hover { background: var(--bg-card-hover); }
+
+  .step-num {
+    font-family: 'Poppins', sans-serif;
+    font-size: 12px;
+    font-weight: 500;
+    color: var(--accent-blue);
+    background: rgba(26,111,212,0.1);
+    border: 1px solid rgba(26,111,212,0.2);
+    width: 28px; height: 28px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 6px;
+    flex-shrink: 0;
+    margin-top: 1px;
+  }
+
+  .step-content .step-title {
+    font-weight: 500;
+    color: var(--text-primary);
+    font-size: 14px;
+    margin-bottom: 2px;
+  }
+
+  .step-content .step-desc {
+    font-size: 13px;
+    color: var(--text-muted);
+    font-weight: 300;
+  }
+
+  /* WEEK SCHEDULE */
+  .week-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 16px;
+    margin: 20px 0;
+  }
+
+  .week-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 20px;
+    transition: border-color 0.2s, background 0.2s;
+  }
+
+  .week-card:hover {
+    border-color: var(--border-accent);
+    background: var(--bg-card-hover);
+  }
+
+  .week-label {
+    font-family: 'Poppins', sans-serif;
+    font-size: 11px;
+    color: var(--accent-orange);
+    font-weight: 500;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    margin-bottom: 8px;
+  }
+
+  .week-topics {
+    font-size: 14px;
+    color: var(--text-primary);
+    font-weight: 500;
+    line-height: 1.5;
+  }
+
+  /* SHORTCUT TABLE */
+  .shortcut-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: 10px;
+    margin: 16px 0;
+  }
+
+  .shortcut-item {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 12px 16px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    transition: background 0.2s;
+  }
+
+  .shortcut-item:hover { background: var(--bg-card-hover); }
+
+  .shortcut-action {
+    font-size: 14.5px;
+    color: var(--text-secondary);
+    font-weight: 300;
+  }
+
+  .kbd {
+    font-family: 'Poppins', sans-serif;
+    font-size: 11px;
+    background: var(--bg-secondary);
+    border: 1px solid var(--border-accent);
+    border-radius: 4px;
+    padding: 2px 8px;
+    color: var(--accent-yellow);
+    white-space: nowrap;
+  }
+
+  /* QUIZ SECTION */
+  .quiz-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    padding: 28px;
+    margin: 20px 0;
+  }
+
+  .quiz-card h3 {
+    font-family: 'Poppins', sans-serif;
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--accent-purple);
+    margin-bottom: 16px;
+  }
+
+  .quiz-item {
+    display: flex;
+    gap: 12px;
+    padding: 12px 0;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .quiz-item:last-child { border-bottom: none; }
+
+  .quiz-q-num {
+    font-family: 'Poppins', sans-serif;
+    font-size: 12px;
+    color: var(--accent-blue);
+    background: rgba(26,111,212,0.1);
+    width: 24px; height: 24px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 4px;
+    flex-shrink: 0;
+    font-weight: 600;
+  }
+
+  .quiz-q-text {
+    font-size: 15.5px;
+    color: var(--text-primary);
+    font-weight: 400;
+    padding-top: 2px;
+  }
+
+  /* PROJECT CARDS */
+  .projects-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: 12px;
+    margin: 16px 0;
+  }
+
+  .project-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 18px;
+    transition: all 0.2s;
+  }
+
+  .project-card:hover {
+    border-color: var(--border-accent);
+    background: var(--bg-card-hover);
+    transform: translateY(-2px);
+  }
+
+  .project-name {
+    font-family: 'Poppins', sans-serif;
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--text-primary);
+    margin-bottom: 6px;
+  }
+
+  .project-skill {
+    font-size: 12px;
+    color: var(--text-muted);
+    font-style: italic;
+  }
+
+  /* GLOSSARY */
+  .glossary-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 10px;
+    margin: 16px 0;
+  }
+
+  .glossary-item {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 14px 18px;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    transition: background 0.2s;
+  }
+
+  .glossary-item:hover { background: var(--bg-card-hover); }
+
+  .gloss-term {
+    font-family: 'Poppins', sans-serif;
+    font-size: 15.5px;
+    font-weight: 700;
+    color: var(--accent-green);
+  }
+
+  .gloss-def {
+    font-size: 14.5px;
+    color: var(--text-secondary);
+    font-weight: 300;
+  }
+
+  /* SUMMARY FINAL */
+  .final-summary {
+    background: linear-gradient(135deg, rgba(26,111,212,0.06), rgba(124,58,237,0.06));
+    border: 1px solid rgba(26,111,212,0.18);
+    border-radius: var(--radius-lg);
+    padding: 36px;
+    text-align: center;
+    margin: 32px 0;
+  }
+
+  .final-summary h2 {
+    font-family: 'Poppins', sans-serif;
+    font-size: 28px;
+    font-weight: 800;
+    background: var(--gradient-title);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    margin-bottom: 16px;
+    letter-spacing: -0.5px;
+  }
+
+  .final-summary p {
+    color: var(--text-secondary);
+    max-width: 2000px;
+    margin: 0 auto 20px;
+  }
+
+  .final-tags {
+    display: flex;
+    gap: 10px;
+    justify-content: center;
+    flex-wrap: wrap;
+    margin-top: 20px;
+  }
+
+  .final-tag {
+    border-radius: 50px;
+    padding: 6px 18px;
+    font-size: 13px;
+    font-weight: 500;
+    border: 1px solid;
+  }
+
+  .ft1 { background: rgba(26,111,212,0.08); border-color: rgba(26,111,212,0.25); color: var(--accent-blue); }
+  .ft2 { background: rgba(124,58,237,0.08); border-color: rgba(124,58,237,0.25); color: var(--accent-purple); }
+  .ft3 { background: rgba(234,108,0,0.08); border-color: rgba(234,108,0,0.25); color: var(--accent-orange); }
+  .ft4 { background: rgba(14,158,106,0.08); border-color: rgba(14,158,106,0.25); color: var(--accent-green); }
+  .ft5 { background: rgba(214,59,138,0.08); border-color: rgba(214,59,138,0.25); color: var(--accent-pink); }
+
+  /* TOC CARD */
+  .toc-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 10px;
+    margin: 16px 0;
+  }
+
+  .toc-item {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 14px 18px;
+    text-decoration: none;
+    transition: all 0.2s;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .toc-item:hover {
+    border-color: var(--accent-blue);
+    background: var(--bg-card-hover);
+    transform: translateX(3px);
+  }
+
+  .toc-n {
+    font-family: 'Poppins', sans-serif;
+    font-size: 11px;
+    color: var(--accent-blue);
+    min-width: 20px;
+    font-weight: 600;
+  }
+
+  .toc-text {
+    font-size: 14.5px;
+    color: var(--text-secondary);
+    font-weight: 400;
+  }
+
+  .toc-item:hover .toc-text { color: var(--text-primary); }
+
+  /* DIVIDER */
+  .section-divider {
+    height: 1px;
+    background: linear-gradient(90deg, var(--border), transparent);
+    margin: 40px 0;
+  }
+
+  /* STAGE CARD */
+  .stages-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+    margin: 20px 0;
+  }
+
+  .stage-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 20px;
+  }
+
+  .stage-num {
+    font-family: 'Poppins', sans-serif;
+    font-size: 11px;
+    color: var(--accent-orange);
+    font-weight: 600;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    margin-bottom: 10px;
+    display: block;
+  }
+
+  .stage-title {
+    font-family: 'Poppins', sans-serif;
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--text-primary);
+    margin-bottom: 12px;
+  }
+
+  .stage-card ul {
+    margin: 0; padding-left: 16px;
+  }
+
+  .stage-card ul li {
+    font-size: 13px;
+    color: var(--text-muted);
+    margin-bottom: 4px;
+  }
+
+  /* PRACTICE LIST */
+  .practice-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: 10px;
+    margin: 16px 0;
+  }
+
+  .practice-item {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 14px 18px;
+    font-size: 15px;
+    color: var(--text-secondary);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    transition: all 0.2s;
+  }
+
+  .practice-item:hover {
+    background: var(--bg-card-hover);
+    color: var(--text-primary);
+    border-color: var(--border-accent);
+  }
+
+  .practice-item::before {
+    content: '→';
+    color: var(--accent-green);
+    font-size: 14px;
+  }
+
+  /* DESIGN STYLE GUIDE */
+  .design-guide {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+    gap: 10px;
+    margin: 16px 0;
+  }
+
+  .design-guide-item {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 16px 18px;
+    transition: background 0.2s;
+  }
+
+  .design-guide-item:hover { background: var(--bg-card-hover); }
+
+  .dg-setting {
+    font-family: 'Poppins', sans-serif;
+    font-size: 11px;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    letter-spacing: 0.8px;
+    margin-bottom: 6px;
+  }
+
+  .dg-val {
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--text-primary);
+  }
+
+  /* TRAINER NOTES */
+  .mentor-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: 10px;
+    margin: 16px 0;
+  }
+
+  .mentor-item {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 16px 18px;
+    font-size: 15px;
+    color: var(--text-secondary);
+    font-weight: 300;
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    transition: background 0.2s;
+  }
+
+  .mentor-item:hover { background: var(--bg-card-hover); }
+  .mentor-item .check { color: var(--accent-green); font-size: 16px; flex-shrink: 0; }
+
+  /* FORMAT CARDS */
+  .format-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: 10px;
+    margin: 16px 0;
+  }
+
+  .format-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 18px;
+    transition: all 0.2s;
+    text-align: center;
+  }
+
+  .format-card:hover {
+    background: var(--bg-card-hover);
+    border-color: var(--border-accent);
+    transform: translateY(-2px);
+  }
+
+  .format-ext {
+    font-family: 'Poppins', sans-serif;
+    font-size: 20px;
+    font-weight: 700;
+    color: var(--accent-blue);
+    margin-bottom: 8px;
+    display: block;
+  }
+
+  .format-name {
+    font-size: 13px;
+    color: var(--text-muted);
+    margin-bottom: 6px;
+  }
+
+  .format-desc {
+    font-size: 12px;
+    color: var(--text-muted);
+    font-style: italic;
+  }
+
+  /* TOC anchor offset */
+  .anchor { scroll-margin-top: 20px; }
+
+  @media (max-width: 900px) {
+    .sidebar { display: none; }
+    .main { margin-left: 0; }
+    .content, .hero, .audience-section { padding-left: 24px; padding-right: 24px; }
+    .stages-grid { grid-template-columns: 1fr; }
+    .week-grid { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<!-- SIDEBAR -->
+<aside class="sidebar">
+  <div class="sidebar-logo">
+    <div class="ps-icon">Ps</div>
+    <h2>Adobe Photoshop Beginner Master Handbook</h2>
+    <p>Prepared By - Balaji Palani</p>
+  </div>
+  <div class="nav-section-label">Chapters</div>
+  <nav>
+    <a href="#overview"><span class="nav-num">01</span> Workspace Overview</a>
+    <a href="#toolbar"><span class="nav-num">02</span> Toolbar Overview</a>
+    <a href="#layers"><span class="nav-num">03</span> Layers Panel Basics</a>
+    <a href="#selection"><span class="nav-num">04</span> Selection Basics</a>
+    <a href="#masking"><span class="nav-num">05</span> Masking Basics</a>
+    <a href="#adjustment"><span class="nav-num">06</span> Adjustment Layers</a>
+    <a href="#smart"><span class="nav-num">07</span> Smart Objects</a>
+    <a href="#tools"><span class="nav-num">08</span> Tools Handbook</a>
+    <a href="#shortcuts"><span class="nav-num">09</span> Keyboard Shortcuts</a>
+    <a href="#beginner-wf"><span class="nav-num">10</span> Beginner Workflow</a>
+    <a href="#pro-wf"><span class="nav-num">11</span> Professional Workflow</a>
+    <a href="#errors"><span class="nav-num">12</span> Common Errors</a>
+    <a href="#export"><span class="nav-num">13</span> Exporting Images</a>
+    <a href="#formats"><span class="nav-num">14</span> File Formats</a>
+    <a href="#exercises"><span class="nav-num">15</span> Practice Exercises</a>
+    <a href="#projects"><span class="nav-num">16</span> Beginner Projects</a>
+    <a href="#glossary"><span class="nav-num">17</span> Glossary</a>
+    <a href="#quiz"><span class="nav-num">✦</span> Mini Quiz</a>
+    <a href="#trainer"><span class="nav-num">✦</span> Trainer Notes</a>
+    <a href="#learning-path"><span class="nav-num">✦</span> Learning Path</a>
+  </nav>
+</aside>
+
+<!-- MAIN -->
+<div class="main">
+
+  <!-- HERO -->
+  <div class="hero">
+    <div class="hero-badge">👨🏻‍💼 Professional Training Manual</div>
+    <h1>Adobe Photoshop Beginner Master Handbook</h1>
+    <p class="hero-sub">Light Theme Edition — Working professional mentor-style teaching approach used in FITA training institute.</p>
+    <div class="hero-meta">
+      <span class="hero-meta-item"><span class="dot"></span> By Bala Balaji</span>
+      <span class="hero-meta-item"><span class="dot" style="background:var(--accent-blue)"></span> 17 Chapters</span>
+      <span class="hero-meta-item"><span class="dot" style="background:var(--accent-purple)"></span> Light UI Workspace</span>
+      <span class="hero-meta-item"><span class="dot" style="background:var(--accent-orange)"></span> Beginner to Intermediate</span>
+    </div>
+  </div>
+
+  <!-- AUDIENCE -->
+  <div class="audience-section">
+    <span class="audience-label">Designed for →</span>
+    <span class="tag">Students</span>
+    <span class="tag">Working Professionals</span>
+    <span class="tag">Classroom Workshops</span>
+    <span class="tag">Self-Learning Creators</span>
+    <span class="tag">UI/UX Beginners</span>
+    <span class="tag">Graphic Design Learners</span>
+    <span class="tag">Digital Artists</span>
+    <span class="tag">Photo Editors</span>
+  </div>
+
+  <div class="content">
+
+    <!-- ===== TABLE OF CONTENTS ===== -->
+    <div class="chapter" id="toc">
+      <div class="chapter-header">
+        <span class="chapter-num">TOC</span>
+        <h2 class="chapter-title">📚 Table of Contents</h2>
+      </div>
+      <div class="toc-grid">
+        <a class="toc-item" href="#overview"><span class="toc-n">01</span><span class="toc-text">Photoshop Workspace Overview</span></a>
+        <a class="toc-item" href="#toolbar"><span class="toc-n">02</span><span class="toc-text">Toolbar Overview</span></a>
+        <a class="toc-item" href="#layers"><span class="toc-n">03</span><span class="toc-text">Layers Panel Basics</span></a>
+        <a class="toc-item" href="#selection"><span class="toc-n">04</span><span class="toc-text">Selection Basics</span></a>
+        <a class="toc-item" href="#masking"><span class="toc-n">05</span><span class="toc-text">Masking Basics</span></a>
+        <a class="toc-item" href="#adjustment"><span class="toc-n">06</span><span class="toc-text">Adjustment Layers Basics</span></a>
+        <a class="toc-item" href="#smart"><span class="toc-n">07</span><span class="toc-text">Smart Objects Introduction</span></a>
+        <a class="toc-item" href="#tools"><span class="toc-n">08</span><span class="toc-text">Complete Photoshop Tools Handbook</span></a>
+        <a class="toc-item" href="#shortcuts"><span class="toc-n">09</span><span class="toc-text">Keyboard Shortcut Cheat Sheet</span></a>
+        <a class="toc-item" href="#beginner-wf"><span class="toc-n">10</span><span class="toc-text">Photoshop Beginner Workflow</span></a>
+        <a class="toc-item" href="#pro-wf"><span class="toc-n">11</span><span class="toc-text">Professional Editing Workflow</span></a>
+        <a class="toc-item" href="#errors"><span class="toc-n">12</span><span class="toc-text">Common Beginner Errors</span></a>
+        <a class="toc-item" href="#export"><span class="toc-n">13</span><span class="toc-text">Exporting Images Properly</span></a>
+        <a class="toc-item" href="#formats"><span class="toc-n">14</span><span class="toc-text">File Formats Explained</span></a>
+        <a class="toc-item" href="#exercises"><span class="toc-n">15</span><span class="toc-text">Recommended Practice Exercises</span></a>
+        <a class="toc-item" href="#projects"><span class="toc-n">16</span><span class="toc-text">Beginner Projects</span></a>
+        <a class="toc-item" href="#glossary"><span class="toc-n">17</span><span class="toc-text">Photoshop Glossary</span></a>
+      </div>
+    </div>
+
+    <div class="section-divider"></div>
+
+    <!-- ===== DESIGN STYLE GUIDE ===== -->
+    <div class="chapter" id="design-style">
+      <div class="chapter-header">
+        <span class="chapter-num">STYLE</span>
+        <h2 class="chapter-title">🎨 Design Style Guide</h2>
+      </div>
+      <p><strong style="color:var(--text-primary)">Recommended Theme:</strong> Dark UI Workspace</p>
+      <div class="design-guide">
+        <div class="design-guide-item"><div class="dg-setting">Interface Theme</div><div class="dg-val">Dark Gray</div></div>
+        <div class="design-guide-item"><div class="dg-setting">Canvas Color</div><div class="dg-val">Neutral Gray</div></div>
+        <div class="design-guide-item"><div class="dg-setting">Workspace</div><div class="dg-val">Essentials</div></div>
+        <div class="design-guide-item"><div class="dg-setting">Font UI Size</div><div class="dg-val">Medium</div></div>
+        <div class="design-guide-item"><div class="dg-setting">Panel Arrangement</div><div class="dg-val">Docked Right</div></div>
+      </div>
+      <div class="callout callout-tip">
+        <div class="callout-label">💡 Trainer Note</div>
+        <p>A dark interface reduces eye strain and helps beginners focus more on colors and design elements.</p>
+      </div>
+    </div>
+
+    <div class="section-divider"></div>
+
+    <!-- ===== CHAPTER 1 ===== -->
+    <div class="chapter anchor" id="overview">
+      <div class="chapter-header">
+        <span class="chapter-num">CH 01</span>
+        <h2 class="chapter-title">🖥️ Photoshop Workspace Overview</h2>
+      </div>
+
+      <h3 class="section-title">What is Adobe Photoshop?</h3>
+      <p>Adobe Photoshop is a professional image editing, graphic design, digital painting, and photo manipulation software developed by <strong style="color:var(--accent-blue)">Adobe Inc.</strong></p>
+      <p>Photoshop is used worldwide for:</p>
+      <div class="practice-list">
+        <span class="practice-item">Photo editing</span>
+        <span class="practice-item">Poster design</span>
+        <span class="practice-item">Social media graphics</span>
+        <span class="practice-item">UI/UX mockups</span>
+        <span class="practice-item">Matte painting</span>
+        <span class="practice-item">Digital art</span>
+        <span class="practice-item">Branding</span>
+        <span class="practice-item">Product retouching</span>
+        <span class="practice-item">Advertisement design</span>
+      </div>
+
+      <h3 class="section-title">Main Parts of the Workspace</h3>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Workspace Area</th><th>Purpose</th></tr></thead>
+          <tbody>
+            <tr><td>Menu Bar</td><td>Access all Photoshop features</td></tr>
+            <tr><td>Toolbar</td><td>Contains editing tools</td></tr>
+            <tr><td>Options Bar</td><td>Tool-specific settings</td></tr>
+            <tr><td>Canvas</td><td>Working area</td></tr>
+            <tr><td>Layers Panel</td><td>Manage layers</td></tr>
+            <tr><td>Properties Panel</td><td>Edit properties</td></tr>
+            <tr><td>Color Panel</td><td>Select colors</td></tr>
+            <tr><td>History Panel</td><td>Undo history</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="callout callout-tip">
+        <div class="callout-label">💡 Mentor Tip</div>
+        <p>Learn the Layers Panel and Toolbar first. These two areas control most Photoshop workflows.</p>
+      </div>
+    </div>
+
+    <div class="section-divider"></div>
+
+    <!-- ===== CHAPTER 2 ===== -->
+    <div class="chapter anchor" id="toolbar">
+      <div class="chapter-header">
+        <span class="chapter-num">CH 02</span>
+        <h2 class="chapter-title">🧰 Toolbar Overview</h2>
+      </div>
+      <p>The Photoshop Toolbar contains all editing and design tools.</p>
+      <h3 class="section-title">Main Categories</h3>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Category</th><th>Purpose</th></tr></thead>
+          <tbody>
+            <tr><td>Selection Tools</td><td>Select parts of an image</td></tr>
+            <tr><td>Crop Tools</td><td>Crop and slice images</td></tr>
+            <tr><td>Retouching Tools</td><td>Remove imperfections</td></tr>
+            <tr><td>Painting Tools</td><td>Paint and draw</td></tr>
+            <tr><td>Vector Tools</td><td>Create paths and shapes</td></tr>
+            <tr><td>Navigation Tools</td><td>Zoom and move canvas</td></tr>
+            <tr><td>Typography Tools</td><td>Add text</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="section-divider"></div>
+
+    <!-- ===== CHAPTER 3 ===== -->
+    <div class="chapter anchor" id="layers">
+      <div class="chapter-header">
+        <span class="chapter-num">CH 03</span>
+        <h2 class="chapter-title">🧱 Layers Panel Basics</h2>
+      </div>
+
+      <h3 class="section-title">What is a Layer?</h3>
+      <p>A layer is like a transparent sheet stacked on top of another.</p>
+
+      <h3 class="section-title">Types of Layers</h3>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Layer Type</th><th>Purpose</th></tr></thead>
+          <tbody>
+            <tr><td>Image Layer</td><td>Contains photos</td></tr>
+            <tr><td>Text Layer</td><td>Contains typography</td></tr>
+            <tr><td>Shape Layer</td><td>Contains vector shapes</td></tr>
+            <tr><td>Adjustment Layer</td><td>Non-destructive edits</td></tr>
+            <tr><td>Smart Object</td><td>Editable embedded object</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3 class="section-title">Essential Layer Shortcuts</h3>
+      <div class="shortcut-grid">
+        <div class="shortcut-item"><span class="shortcut-action">New Layer</span><span class="kbd">Ctrl + Shift + N</span></div>
+        <div class="shortcut-item"><span class="shortcut-action">Duplicate Layer</span><span class="kbd">Ctrl + J</span></div>
+        <div class="shortcut-item"><span class="shortcut-action">Group Layers</span><span class="kbd">Ctrl + G</span></div>
+        <div class="shortcut-item"><span class="shortcut-action">Merge Layers</span><span class="kbd">Ctrl + E</span></div>
+        <div class="shortcut-item"><span class="shortcut-action">Delete Layer</span><span class="kbd">Delete</span></div>
+      </div>
+
+      <div class="callout callout-warning">
+        <div class="callout-label">⚠️ Common Mistake</div>
+        <p>Beginners often edit directly on the original image layer. Always duplicate your original layer first.</p>
+      </div>
+    </div>
+
+    <div class="section-divider"></div>
+
+    <!-- ===== CHAPTER 4 ===== -->
+    <div class="chapter anchor" id="selection">
+      <div class="chapter-header">
+        <span class="chapter-num">CH 04</span>
+        <h2 class="chapter-title">✂️ Selection Basics</h2>
+      </div>
+      <p>Selections help isolate parts of an image.</p>
+      <h3 class="section-title">Why Selections Matter</h3>
+      <p>Selections allow you to:</p>
+      <div class="practice-list">
+        <span class="practice-item">Remove backgrounds</span>
+        <span class="practice-item">Edit specific areas</span>
+        <span class="practice-item">Apply effects precisely</span>
+        <span class="practice-item">Create masks</span>
+        <span class="practice-item">Cut objects</span>
+      </div>
+      <h3 class="section-title">Selection Workflow</h3>
+      <div class="workflow-steps">
+        <div class="workflow-step"><div class="step-num">1</div><div class="step-content"><div class="step-title">Select object</div></div></div>
+        <div class="workflow-step"><div class="step-num">2</div><div class="step-content"><div class="step-title">Refine edges</div></div></div>
+        <div class="workflow-step"><div class="step-num">3</div><div class="step-content"><div class="step-title">Create mask</div></div></div>
+        <div class="workflow-step"><div class="step-num">4</div><div class="step-content"><div class="step-title">Apply edits</div></div></div>
+      </div>
+    </div>
+
+    <div class="section-divider"></div>
+
+    <!-- ===== CHAPTER 5 ===== -->
+    <div class="chapter anchor" id="masking">
+      <div class="chapter-header">
+        <span class="chapter-num">CH 05</span>
+        <h2 class="chapter-title">🎭 Masking Basics</h2>
+      </div>
+      <h3 class="section-title">What is a Mask?</h3>
+      <p>A mask hides or reveals parts of a layer without deleting pixels.</p>
+      <h3 class="section-title">Types of Masks</h3>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Mask Type</th><th>Purpose</th></tr></thead>
+          <tbody>
+            <tr><td>Layer Mask</td><td>Hide/reveal layer parts</td></tr>
+            <tr><td>Clipping Mask</td><td>Apply layer to another layer</td></tr>
+            <tr><td>Vector Mask</td><td>Vector-based masking</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="callout callout-success">
+        <div class="callout-label">💡 Professional Tip</div>
+        <p>Masking is non-destructive editing. Professionals rarely erase permanently.</p>
+      </div>
+    </div>
+
+    <div class="section-divider"></div>
+
+    <!-- ===== CHAPTER 6 ===== -->
+    <div class="chapter anchor" id="adjustment">
+      <div class="chapter-header">
+        <span class="chapter-num">CH 06</span>
+        <h2 class="chapter-title">🎚️ Adjustment Layers Basics</h2>
+      </div>
+      <p>Adjustment layers modify image colors and tones without damaging the original image.</p>
+      <h3 class="section-title">Common Adjustment Layers</h3>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Adjustment</th><th>Purpose</th></tr></thead>
+          <tbody>
+            <tr><td>Brightness/Contrast</td><td>Exposure control</td></tr>
+            <tr><td>Curves</td><td>Advanced tonal correction</td></tr>
+            <tr><td>Levels</td><td>Histogram adjustment</td></tr>
+            <tr><td>Hue/Saturation</td><td>Color editing</td></tr>
+            <tr><td>Color Balance</td><td>Tone correction</td></tr>
+            <tr><td>Black &amp; White</td><td>Monochrome conversion</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="section-divider"></div>
+
+    <!-- ===== CHAPTER 7 ===== -->
+    <div class="chapter anchor" id="smart">
+      <div class="chapter-header">
+        <span class="chapter-num">CH 07</span>
+        <h2 class="chapter-title">🧠 Smart Objects Introduction</h2>
+      </div>
+      <h3 class="section-title">What is a Smart Object?</h3>
+      <p>A Smart Object preserves original image quality.</p>
+      <h3 class="section-title">Benefits</h3>
+      <div class="practice-list">
+        <span class="practice-item">Non-destructive scaling</span>
+        <span class="practice-item">Editable filters</span>
+        <span class="practice-item">Linked editing</span>
+        <span class="practice-item">Better workflow</span>
+      </div>
+      <h3 class="section-title">How to Convert to Smart Object</h3>
+      <div class="workflow-steps">
+        <div class="workflow-step"><div class="step-num">1</div><div class="step-content"><div class="step-title">Right-click the layer</div></div></div>
+        <div class="workflow-step"><div class="step-num">2</div><div class="step-content"><div class="step-title">Select "Convert to Smart Object"</div></div></div>
+      </div>
+    </div>
+
+    <div class="section-divider"></div>
+
+    <!-- ===== CHAPTER 8 — TOOLS ===== -->
+    <div class="chapter anchor" id="tools">
+      <div class="chapter-header">
+        <span class="chapter-num">CH 08</span>
+        <h2 class="chapter-title">🛠️ Complete Photoshop Tools Handbook</h2>
+      </div>
+
+      <!-- MOVE & ARTBOARD -->
+      <div class="tool-category-header">MOVE & ARTBOARD TOOLS</div>
+      <div class="tool-cards-group">
+        <div class="tool-card">
+          <div class="tool-card-header">
+            <img src="Photoshop Tools/photoshop-move-tool.png" alt="Move Tool" class="tool-emoji" style="width:28px; height:28px; object-fit:contain;">
+            <span class="tool-name">Move Tool</span>
+            <span class="tool-shortcut">V</span>
+          </div>
+          <div class="tool-purpose"><strong>Purpose:</strong> Used to move layers, selections, guides, and objects.</div>
+          <div class="tool-detail"><strong>Category:</strong> Navigation &amp; Positioning</div>
+          <div class="tool-detail"><strong>Used in:</strong> Poster design, UI/UX mockups, Photo compositing, Social media designs</div>
+          <div class="tool-detail"><strong>Example:</strong> Moving a logo into the top-right corner of a business poster.</div>
+          <div class="tool-detail"><strong>Exercise:</strong> Create 3 colored boxes and align them evenly.</div>
+          <div class="tool-detail"><strong>Tip:</strong> Enable Auto Select carefully. Use alignment tools for clean layouts.</div>
+          <div class="tool-detail"><strong>Avoid:</strong> Moving wrong layer, forgetting layer selection.</div>
+          <div class="tool-detail"><strong>Pro Tip:</strong> Use smart guides for precision alignment.</div>
+          <div class="tool-tags"><span class="tool-tag">Artboard Tool</span><span class="tool-tag">Align Options</span><span class="tool-tag">Transform Tool</span></div>
+        </div>
+        <div class="tool-card">
+          <div class="tool-card-header">
+            <img src="Photoshop Tools/photoshop-artboard-tool.png" alt="Artboard Tool" class="tool-emoji" style="width:28px; height:28px; object-fit:contain;">
+            <span class="tool-name">Artboard Tool</span>
+            <span class="tool-shortcut">V</span>
+          </div>
+          <div class="tool-purpose"><strong>Purpose:</strong> Creates multiple design canvases in one document.</div>
+          <div class="tool-detail"><strong>Category:</strong> Layout Design</div>
+          <div class="tool-detail"><strong>Used in:</strong> Mobile app design, Website layouts, Social media variations</div>
+          <div class="tool-detail"><strong>Example:</strong> Creating Instagram post and story designs in one file.</div>
+          <div class="tool-detail"><strong>Exercise:</strong> Create 3 mobile screen layouts.</div>
+          <div class="tool-detail"><strong>Tip:</strong> Use preset device sizes.</div>
+          <div class="tool-detail"><strong>Avoid:</strong> Creating artboards with inconsistent sizes.</div>
+          <div class="tool-detail"><strong>Pro Tip:</strong> Organize artboards using naming conventions.</div>
+          <div class="tool-tags"><span class="tool-tag">Move Tool</span><span class="tool-tag">Slice Tool</span><span class="tool-tag">Crop Tool</span></div>
+        </div>
+      </div>
+
+      <!-- MARQUEE TOOLS -->
+      <div class="tool-category-header">MARQUEE TOOLS</div>
+      <div class="tool-cards-group">
+        <div class="tool-card">
+          <div class="tool-card-header">
+            <img src="Photoshop Tools/photoshop-rectangular-marquee-tool.png" alt="Rectangular Marquee Tool" class="tool-emoji" style="width:28px; height:28px; object-fit:contain;">
+            <span class="tool-name">Rectangular Marquee Tool</span>
+            <span class="tool-shortcut">M</span>
+          </div>
+          <div class="tool-purpose"><strong>Purpose:</strong> Creates rectangular selections.</div>
+          <div class="tool-detail"><strong>Used in:</strong> Cropping areas, Banner selections, Object isolation</div>
+          <div class="tool-detail"><strong>Example:</strong> Selecting a banner area for background color changes.</div>
+          <div class="tool-detail"><strong>Exercise:</strong> Create 5 square selections.</div>
+          <div class="tool-detail"><strong>Tip:</strong> Hold Shift for perfect square.</div>
+          <div class="tool-detail"><strong>Pro Tip:</strong> Combine with feathering for soft edges.</div>
+          <div class="tool-tags"><span class="tool-tag">Elliptical Marquee</span><span class="tool-tag">Lasso Tool</span></div>
+        </div>
+        <div class="tool-card">
+          <div class="tool-card-header">
+            <img src="Photoshop Tools/photoshop-elliptical-marquee-tool.png" alt="Elliptical Marquee Tool" class="tool-emoji" style="width:28px; height:28px; object-fit:contain;">
+            <span class="tool-name">Elliptical Marquee Tool</span>
+            <span class="tool-shortcut">M</span>
+          </div>
+          <div class="tool-purpose"><strong>Purpose:</strong> Creates circular and oval selections.</div>
+          <div class="tool-detail"><strong>Example:</strong> Creating circular profile picture crops.</div>
+          <div class="tool-detail"><strong>Tip:</strong> Hold Shift for perfect circles.</div>
+          <div class="tool-detail"><strong>Exercise:</strong> Create a circular frame for a profile image.</div>
+        </div>
+        <div class="tool-card">
+          <div class="tool-card-header">
+            <img src="Photoshop Tools/photoshop-single-row-marquee-tool.png" alt="Single Row Marquee Tool" class="tool-emoji" style="width:28px; height:28px; object-fit:contain;">
+            <span class="tool-name">Single Row Marquee Tool</span>
+
+          </div>
+          <div class="tool-purpose"><strong>Purpose:</strong> Creates a 1-pixel horizontal selection.</div>
+          <div class="tool-detail"><strong>Usage:</strong> Pixel manipulation and special effects.</div>
+        </div>
+        <div class="tool-card">
+          <div class="tool-card-header">
+            <img src="Photoshop Tools/photoshop-single-column-marquee-tool.png" alt="Single Column Marquee Tool" class="tool-emoji" style="width:28px; height:28px; object-fit:contain;">
+            <span class="tool-name">Single Column Marquee Tool</span>
+
+          </div>
+          <div class="tool-purpose"><strong>Purpose:</strong> Creates a 1-pixel vertical selection.</div>
+          <div class="tool-detail"><strong>Usage:</strong> Texture effects and line-based edits.</div>
+        </div>
+      </div>
+
+      <!-- LASSO TOOLS -->
+      <div class="tool-category-header">LASSO TOOLS</div>
+      <div class="tool-cards-group">
+        <div class="tool-card">
+          <div class="tool-card-header">
+            <img src="Photoshop Tools/photoshop-lasso-tool.png" alt="Lasso Tool" class="tool-emoji" style="width:28px; height:28px; object-fit:contain;">
+	<span class="tool-name">Lasso Tool</span><span class="tool-shortcut">L</span></div>
+          <div class="tool-purpose"><strong>Purpose:</strong> Freehand selection drawing.</div>
+          <div class="tool-detail"><strong>Example:</strong> Selecting irregular objects manually.</div>
+          <div class="tool-detail"><strong>Tip:</strong> Zoom in before tracing.</div>
+        </div>
+        <div class="tool-card">
+          <div class="tool-card-header">
+            <img src="Photoshop Tools/photoshop-polygonal-lasso-tool.png" alt="Polygonal Lasso Tool" class="tool-emoji" style="width:28px; height:28px; object-fit:contain;">
+	<span class="tool-name">Polygonal Lasso Tool</span><span class="tool-shortcut">L</span></div>
+          <div class="tool-purpose"><strong>Purpose:</strong> Creates straight-edge selections.</div>
+          <div class="tool-detail"><strong>Best Used For:</strong> Buildings, packaging, screens.</div>
+        </div>
+        <div class="tool-card">
+          <div class="tool-card-header">
+            <img src="Photoshop Tools/photoshop-magnetic-lasso-tool.png" alt="Magnetic Lasso Tool" class="tool-emoji" style="width:28px; height:28px; object-fit:contain;">
+	<span class="tool-name">Magnetic Lasso Tool</span><span class="tool-shortcut">L</span></div>
+          <div class="tool-purpose"><strong>Purpose:</strong> Automatically snaps to object edges.</div>
+          <div class="tool-detail"><strong>Best Used For:</strong> Hair, people, product cutouts.</div>
+        </div>
+      </div>
+
+      <!-- OBJECT SELECTION -->
+      <div class="tool-category-header">OBJECT SELECTION TOOLS</div>
+      <div class="tool-cards-group">
+        <div class="tool-card">
+          <div class="tool-card-header">
+            <img src="Photoshop Tools/photoshop-object-selection-tool.png" alt="Object Selection Tool" class="tool-emoji" style="width:28px; height:28px; object-fit:contain;">
+	<span class="tool-name">Object Selection Tool</span><span class="tool-shortcut">W</span></div>
+          <div class="tool-purpose"><strong>Purpose:</strong> Automatically detects objects.</div>
+          <div class="tool-detail"><strong>Example:</strong> Selecting a person from background.</div>
+          <div class="tool-detail"><strong>Pro Tip:</strong> Use "Select Subject" for AI-assisted selection.</div>
+        </div>
+        <div class="tool-card">
+          <div class="tool-card-header">
+            <img src="Photoshop Tools/photoshop-quick-selection-tool.png" alt="Quick Selection Tool" class="tool-emoji" style="width:28px; height:28px; object-fit:contain;">
+	<span class="tool-name">Quick Selection Tool</span><span class="tool-shortcut">W</span></div>
+          <div class="tool-purpose"><strong>Purpose:</strong> Brush-based smart selection.</div>
+          <div class="tool-detail"><strong>Tip:</strong> Adjust brush size for better control.</div>
+        </div>
+        <div class="tool-card">
+          <div class="tool-card-header">
+            <img src="Photoshop Tools/photoshop-magic-wand-tool.png" alt="Magic Wand Tool" class="tool-emoji" style="width:28px; height:28px; object-fit:contain;">
+	<span class="tool-name">Magic Wand Tool</span><span class="tool-shortcut">W</span></div>
+          <div class="tool-purpose"><strong>Purpose:</strong> Selects similar colors.</div>
+          <div class="tool-detail"><strong>Common Use:</strong> Removing solid backgrounds.</div>
+          <div class="tool-detail">⚠️ Avoid very high tolerance values.</div>
+        </div>
+      </div>
+
+      <!-- CROP TOOLS -->
+      <div class="tool-category-header">CROP TOOLS</div>
+      <div class="tool-cards-group">
+        <div class="tool-card">
+          <div class="tool-card-header">
+            <img src="Photoshop Tools/photoshop-crop-tool.png" alt="Crop Tool" class="tool-emoji" style="width:28px; height:28px; object-fit:contain;">
+	<span class="tool-name">Crop Tool</span><span class="tool-shortcut">C</span></div>
+          <div class="tool-purpose"><strong>Purpose:</strong> Trims image area.</div>
+          <div class="tool-detail"><strong>Example:</strong> Cropping social media thumbnails.</div>
+          <div class="tool-detail"><strong>Pro Tip:</strong> Use Rule of Thirds overlay.</div>
+        </div>
+        <div class="tool-card">
+          <div class="tool-card-header">
+            <img src="Photoshop Tools/photoshop-perspective-crop-tool.png" alt="Prespective Crop Tool" class="tool-emoji" style="width:28px; height:28px; object-fit:contain;">
+	<span class="tool-name">Perspective Crop Tool</span><span class="tool-shortcut">C</span></div>
+          <div class="tool-purpose"><strong>Purpose:</strong> Corrects perspective distortion while cropping.</div>
+          <div class="tool-detail"><strong>Example:</strong> Straightening building photography.</div>
+        </div>
+        <div class="tool-card">
+          <div class="tool-card-header">
+            <img src="Photoshop Tools/photoshop-slice-tool.png" alt="Slice Tool" class="tool-emoji" style="width:28px; height:28px; object-fit:contain;">
+	<span class="tool-name">Slice Tool</span><span class="tool-shortcut">C</span></div>
+          <div class="tool-purpose"><strong>Purpose:</strong> Slices images for web export.</div>
+          <div class="tool-detail"><strong>Usage:</strong> Website image optimization.</div>
+        </div>
+        <div class="tool-card">
+          <div class="tool-card-header">
+            <img src="Photoshop Tools/photoshop-slice-select-tool.png" alt="Slice Select Tool" class="tool-emoji" style="width:28px; height:28px; object-fit:contain;">
+	<span class="tool-name">Slice Select Tool</span><span class="tool-shortcut">C</span></div>
+          <div class="tool-purpose"><strong>Purpose:</strong> Edits existing slices.</div>
+        </div>
+      </div>
+
+      <!-- FRAME TOOL -->
+      <div class="tool-category-header">FRAME TOOL</div>
+      <div class="tool-cards-group">
+        <div class="tool-card">
+          <div class="tool-card-header">
+            <img src="Photoshop Tools/photoshop-frame-tool.png" alt="Frame Tool" class="tool-emoji" style="width:28px; height:28px; object-fit:contain;">
+	<span class="tool-name">Frame Tool</span><span class="tool-shortcut">K</span></div>
+          <div class="tool-purpose"><strong>Purpose:</strong> Creates placeholder frames for images.</div>
+          <div class="tool-detail"><strong>Example:</strong> UI/UX image layouts.</div>
+        </div>
+      </div>
+
+      <!-- EYEDROPPER TOOLS -->
+      <div class="tool-category-header">EYEDROPPER TOOLS</div>
+      <div class="tool-cards-group">
+        <div class="tool-card">
+          <div class="tool-card-header">
+            <img src="Photoshop Tools/photoshop-eyedropper-tool.png" alt="Eyedropper Tool" class="tool-emoji" style="width:28px; height:28px; object-fit:contain;">
+	<span class="tool-name">Eyedropper Tool</span><span class="tool-shortcut">I</span></div>
+          <div class="tool-purpose"><strong>Purpose:</strong> Samples colors.</div>
+          <div class="tool-detail"><strong>Example:</strong> Picking brand colors from logos.</div>
+        </div>
+        <div class="tool-card">
+          <div class="tool-card-header">
+            <img src="Photoshop Tools/photoshop-color-sampler-tool.png" alt="Color Sampler Tool" class="tool-emoji" style="width:28px; height:28px; object-fit:contain;">
+	<span class="tool-name">Color Sampler Tool</span><span class="tool-shortcut">I</span></div>
+          <div class="tool-purpose"><strong>Purpose:</strong> Places measurement points.</div>
+        </div>
+        <div class="tool-card">
+          <div class="tool-card-header">
+            <img src="Photoshop Tools/photoshop-ruler-tool.png" alt="Ruler Tool" class="tool-emoji" style="width:28px; height:28px; object-fit:contain;">
+	<span class="tool-name">Ruler Tool</span><span class="tool-shortcut">I</span></div>
+          <div class="tool-purpose"><strong>Purpose:</strong> Measures distances and angles.</div>
+        </div>
+        <div class="tool-card">
+          <div class="tool-card-header">
+            <img src="Photoshop Tools/photoshop-note-tool.png" alt="Note Tool" class="tool-emoji" style="width:28px; height:28px; object-fit:contain;">
+	<span class="tool-name">Note Tool</span><span class="tool-shortcut">I</span></div>
+          <div class="tool-purpose"><strong>Purpose:</strong> Adds comments to document.</div>
+        </div>
+        <div class="tool-card">
+          <div class="tool-card-header">
+            <img src="Photoshop Tools/photoshop-count-tool.png" alt="Count Tool" class="tool-emoji" style="width:28px; height:28px; object-fit:contain;">
+	<span class="tool-name">Count Tool</span><span class="tool-shortcut">I</span></div>
+          <div class="tool-purpose"><strong>Purpose:</strong> Counts objects visually.</div>
+        </div>
+      </div>
+
+      <!-- HEALING TOOLS -->
+      <div class="tool-category-header">HEALING TOOLS</div>
+      <div class="tool-cards-group">
+        <div class="tool-card">
+          <div class="tool-card-header">
+            <img src="Photoshop Tools/photoshop-spot-healing-brush-tool.png" alt="Spot Healing Brush Tool" class="tool-emoji" style="width:28px; height:28px; object-fit:contain;">
+	<span class="tool-name">Spot Healing Brush Tool</span><span class="tool-shortcut">J</span></div>
+          <div class="tool-purpose"><strong>Purpose:</strong> Automatically removes blemishes.</div>
+          <div class="tool-detail"><strong>Example:</strong> Removing acne from portraits.</div>
+        </div>
+        <div class="tool-card">
+          <div class="tool-card-header">
+            <img src="Photoshop Tools/photoshop-healing-brush-tool.png" alt="Healing Brush Tool" class="tool-emoji" style="width:28px; height:28px; object-fit:contain;">
+	<span class="tool-name">Healing Brush Tool</span><span class="tool-shortcut">J</span></div>
+          <div class="tool-purpose"><strong>Purpose:</strong> Repairs textures using sampled areas.</div>
+        </div>
+        <div class="tool-card">
+          <div class="tool-card-header">
+            <img src="Photoshop Tools/photoshop-patch-tool.png" alt="Patch Tool" class="tool-emoji" style="width:28px; height:28px; object-fit:contain;">
+	<span class="tool-name">Patch Tool</span><span class="tool-shortcut">J</span></div>
+          <div class="tool-purpose"><strong>Purpose:</strong> Repairs larger damaged areas.</div>
+        </div>
+        <div class="tool-card">
+          <div class="tool-card-header">
+            <img src="Photoshop Tools/photoshop-content-aware-move-tool.png" alt="Content-Aware Move Tool" class="tool-emoji" style="width:28px; height:28px; object-fit:contain;">
+	<span class="tool-name">Content-Aware Move Tool</span><span class="tool-shortcut">J</span></div>
+          <div class="tool-purpose"><strong>Purpose:</strong> Moves objects intelligently.</div>
+        </div>
+        <div class="tool-card">
+          <div class="tool-card-header">
+            <img src="Photoshop Tools/photoshop-red-eye-tool.png" alt="Red Eye Tool" class="tool-emoji" style="width:28px; height:28px; object-fit:contain;">
+	<span class="tool-name">Red Eye Tool</span><span class="tool-shortcut">J</span></div>
+          <div class="tool-purpose"><strong>Purpose:</strong> Removes flash red-eye effects.</div>
+        </div>
+      </div>
+
+      <!-- BRUSH TOOLS -->
+      <div class="tool-category-header">BRUSH TOOLS</div>
+      <div class="tool-cards-group">
+        <div class="tool-card">
+          <div class="tool-card-header">
+            <img src="Photoshop Tools/photoshop-brush-tool.png" alt="Brush Tool" class="tool-emoji" style="width:28px; height:28px; object-fit:contain;">
+	<span class="tool-name">Brush Tool</span><span class="tool-shortcut">B</span></div>
+          <div class="tool-purpose"><strong>Purpose:</strong> Painting and digital drawing.</div>
+          <div class="tool-detail"><strong>Exercise:</strong> Paint simple clouds using soft brush.</div>
+        </div>
+        <div class="tool-card">
+          <div class="tool-card-header">
+            <img src="Photoshop Tools/photoshop-pencil-tool.png" alt="Pencil Tool" class="tool-emoji" style="width:28px; height:28px; object-fit:contain;">
+	<span class="tool-name">Pencil Tool</span><span class="tool-shortcut">B</span></div>
+          <div class="tool-purpose"><strong>Purpose:</strong> Hard-edge pixel drawing.</div>
+        </div>
+        <div class="tool-card">
+          <div class="tool-card-header">
+            <img src="Photoshop Tools/photoshop-color-replacement-tool.png" alt="Color Replacement Tool" class="tool-emoji" style="width:28px; height:28px; object-fit:contain;">
+	<span class="tool-name">Color Replacement Tool</span><span class="tool-shortcut">B</span></div>
+          <div class="tool-purpose"><strong>Purpose:</strong> Replaces colors while preserving texture.</div>
+        </div>
+        <div class="tool-card">
+          <div class="tool-card-header">
+            <img src="Photoshop Tools/photoshop-mixer-brush-tool.png" alt="Mixer Brush Tool" class="tool-emoji" style="width:28px; height:28px; object-fit:contain;">
+	<span class="tool-name">Mixer Brush Tool</span><span class="tool-shortcut">B</span></div>
+          <div class="tool-purpose"><strong>Purpose:</strong> Blends colors realistically.</div>
+        </div>
+      </div>
+
+      <!-- CLONE TOOLS -->
+      <div class="tool-category-header">CLONE TOOLS</div>
+      <div class="tool-cards-group">
+        <div class="tool-card">
+          <div class="tool-card-header">
+            <img src="Photoshop Tools/photoshop-clone-stamp-tool.png" alt="Clone Stamp Tool" class="tool-emoji" style="width:28px; height:28px; object-fit:contain;">
+	<span class="tool-name">Clone Stamp Tool</span><span class="tool-shortcut">S</span></div>
+          <div class="tool-purpose"><strong>Purpose:</strong> Duplicates pixels from sampled areas.</div>
+          <div class="tool-detail"><strong>Example:</strong> Removing unwanted objects.</div>
+        </div>
+        <div class="tool-card">
+          <div class="tool-card-header">
+            <img src="Photoshop Tools/photoshop-pattern-stamp-tool.png" alt="Pattern Stamp Tool" class="tool-emoji" style="width:28px; height:28px; object-fit:contain;">
+	<span class="tool-name">Pattern Stamp Tool</span><span class="tool-shortcut">S</span></div>
+          <div class="tool-purpose"><strong>Purpose:</strong> Paints using patterns.</div>
+        </div>
+      </div>
+
+      <!-- HISTORY TOOLS -->
+      <div class="tool-category-header">HISTORY TOOLS</div>
+      <div class="tool-cards-group">
+        <div class="tool-card">
+          <div class="tool-card-header">
+            <img src="Photoshop Tools/photoshop-history-brush-tool.png" alt="History Brush Tool" class="tool-emoji" style="width:28px; height:28px; object-fit:contain;">
+	<span class="tool-name">History Brush Tool</span><span class="tool-shortcut">Y</span></div>
+          <div class="tool-purpose"><strong>Purpose:</strong> Restores previous image states.</div>
+        </div>
+        <div class="tool-card">
+          <div class="tool-card-header">
+            <img src="Photoshop Tools/photoshop-art-history-brush-tool.png" alt="Art History Brush Tool" class="tool-emoji" style="width:28px; height:28px; object-fit:contain;">
+	<span class="tool-name">Art History Brush Tool</span><span class="tool-shortcut">Y</span></div>
+          <div class="tool-purpose"><strong>Purpose:</strong> Creates painterly artistic effects.</div>
+        </div>
+      </div>
+
+      <!-- ERASER TOOLS -->
+      <div class="tool-category-header">ERASER TOOLS</div>
+      <div class="tool-cards-group">
+        <div class="tool-card">
+          <div class="tool-card-header">
+            <img src="Photoshop Tools/photoshop-eraser-tool.png" alt="Eraser Tool" class="tool-emoji" style="width:28px; height:28px; object-fit:contain;">
+	<span class="tool-name">Eraser Tool</span><span class="tool-shortcut">E</span></div>
+          <div class="tool-purpose"><strong>Purpose:</strong> Deletes pixels.</div>
+          <div class="tool-detail">⚠️ Professional editors prefer masks instead.</div>
+        </div>
+        <div class="tool-card">
+          <div class="tool-card-header">
+            <img src="Photoshop Tools/photoshop-background-eraser-tool.png" alt="Background Eraser Tool" class="tool-emoji" style="width:28px; height:28px; object-fit:contain;">
+	<span class="tool-name">Background Eraser Tool</span><span class="tool-shortcut">E</span></div>
+          <div class="tool-purpose"><strong>Purpose:</strong> Removes background areas.</div>
+        </div>
+        <div class="tool-card">
+          <div class="tool-card-header">
+            <img src="Photoshop Tools/photoshop-magic-eraser-tool.png" alt="Magic Eraser Tool" class="tool-emoji" style="width:28px; height:28px; object-fit:contain;">
+	<span class="tool-name">Magic Eraser Tool</span><span class="tool-shortcut">E</span></div>
+          <div class="tool-purpose"><strong>Purpose:</strong> Erases similar colored areas.</div>
+        </div>
+      </div>
+
+      <!-- GRADIENT TOOLS -->
+      <div class="tool-category-header">GRADIENT TOOLS</div>
+      <div class="tool-cards-group">
+        <div class="tool-card">
+          <div class="tool-card-header">
+            <img src="Photoshop Tools/photoshop-gradient-tool.png" alt="Gradient Tool" class="tool-emoji" style="width:28px; height:28px; object-fit:contain;">
+	<span class="tool-name">Gradient Tool</span><span class="tool-shortcut">G</span></div>
+          <div class="tool-purpose"><strong>Purpose:</strong> Creates smooth color transitions.</div>
+          <div class="tool-detail"><strong>Example:</strong> Modern poster backgrounds.</div>
+        </div>
+        <div class="tool-card">
+          <div class="tool-card-header">
+            <img src="Photoshop Tools/photoshop-paint-bucket-tool.png" alt="Paint Bucket Tool" class="tool-emoji" style="width:28px; height:28px; object-fit:contain;">
+	<span class="tool-name">Paint Bucket Tool</span><span class="tool-shortcut">G</span></div>
+          <div class="tool-purpose"><strong>Purpose:</strong> Fills selected area with color.</div>
+        </div>
+      </div>
+
+      <!-- BLUR / SHARPEN / SMUDGE -->
+      <div class="tool-category-header">BLUR / SHARPEN / SMUDGE</div>
+      <div class="tool-cards-group">
+        <div class="tool-card">
+          <div class="tool-card-header">
+            <img src="Photoshop Tools/photoshop-blur-tool.png" alt="Blur Tool" class="tool-emoji" style="width:28px; height:28px; object-fit:contain;">
+	<span class="tool-name">Blur Tool</span></div>
+          <div class="tool-purpose"><strong>Purpose:</strong> Softens image areas.</div>
+        </div>
+        <div class="tool-card">
+          <div class="tool-card-header">
+            <img src="Photoshop Tools/photoshop-sharpen-tool.png" alt="Sharpen Tool" class="tool-emoji" style="width:28px; height:28px; object-fit:contain;">
+	<span class="tool-name">Sharpen Tool</span></div>
+          <div class="tool-purpose"><strong>Purpose:</strong> Enhances edge details.</div>
+        </div>
+        <div class="tool-card">
+          <div class="tool-card-header">
+            <img src="Photoshop Tools/photoshop-smudge-tool.png" alt="Smudge Tool" class="tool-emoji" style="width:28px; height:28px; object-fit:contain;">
+	<span class="tool-name">Smudge Tool</span></div>
+          <div class="tool-purpose"><strong>Purpose:</strong> Smears pixels like wet paint.</div>
+        </div>
+      </div>
+
+      <!-- DODGE / BURN / SPONGE -->
+      <div class="tool-category-header">DODGE / BURN / SPONGE</div>
+      <div class="tool-cards-group">
+        <div class="tool-card">
+          <div class="tool-card-header">
+            <img src="Photoshop Tools/photoshop-dodge-tool.png" alt="Dodge Tool" class="tool-emoji" style="width:28px; height:28px; object-fit:contain;">
+	<span class="tool-name">Dodge Tool</span><span class="tool-shortcut">O</span></div>
+          <div class="tool-purpose"><strong>Purpose:</strong> Lightens image areas.</div>
+        </div>
+        <div class="tool-card">
+          <div class="tool-card-header">
+            <img src="Photoshop Tools/photoshop-burn-tool.png" alt="Burn Tool" class="tool-emoji" style="width:28px; height:28px; object-fit:contain;">
+	<span class="tool-name">Burn Tool</span><span class="tool-shortcut">O</span></div>
+          <div class="tool-purpose"><strong>Purpose:</strong> Darkens image areas.</div>
+        </div>
+        <div class="tool-card">
+          <div class="tool-card-header">
+            <img src="Photoshop Tools/photoshop-sponge-tool.png" alt="Sponge Tool" class="tool-emoji" style="width:28px; height:28px; object-fit:contain;">
+	<span class="tool-name">Sponge Tool</span><span class="tool-shortcut">O</span></div>
+          <div class="tool-purpose"><strong>Purpose:</strong> Adjusts color saturation.</div>
+        </div>
+      </div>
+
+      <!-- PEN TOOLS -->
+      <div class="tool-category-header">PEN TOOLS</div>
+      <div class="tool-cards-group">
+        <div class="tool-card">
+          <div class="tool-card-header">
+            <img src="Photoshop Tools/photoshop-pen-tool.png" alt="Pen Tool" class="tool-emoji" style="width:28px; height:28px; object-fit:contain;">
+	<span class="tool-name">Pen Tool</span><span class="tool-shortcut">P</span></div>
+          <div class="tool-purpose"><strong>Purpose:</strong> Creates vector paths.</div>
+          <div class="tool-detail"><strong>Example:</strong> Professional logo tracing.</div>
+        </div>
+        <div class="tool-card">
+          <div class="tool-card-header">
+            <img src="Photoshop Tools/photoshop-freeform-pen-tool.png" alt="Freeform Pen Tool" class="tool-emoji" style="width:28px; height:28px; object-fit:contain;">
+	<span class="tool-name">Freeform Pen Tool</span><span class="tool-shortcut">P</span></div>
+          <div class="tool-purpose"><strong>Purpose:</strong> Draws freehand vector paths.</div>
+        </div>
+        <div class="tool-card">
+          <div class="tool-card-header">
+            <img src="Photoshop Tools/photoshop-curvature-pen-tool.png" alt="Curvature Pen Tool" class="tool-emoji" style="width:28px; height:28px; object-fit:contain;">
+	<span class="tool-name">Curvature Pen Tool</span><span class="tool-shortcut">P</span></div>
+          <div class="tool-purpose"><strong>Purpose:</strong> Creates smooth curves easily.</div>
+        </div>
+        <div class="tool-card">
+          <div class="tool-card-header">
+            <img src="Photoshop Tools/photoshop-add-anchor-point-tool.png" alt="Add Anchor Point Tool" class="tool-emoji" style="width:28px; height:28px; object-fit:contain;">
+	<span class="tool-name">Add Anchor Point Tool</span></div>
+          <div class="tool-purpose"><strong>Purpose:</strong> Adds points to paths.</div>
+        </div>
+        <div class="tool-card">
+          <div class="tool-card-header">
+            <img src="Photoshop Tools/photoshop-delete-anchor-point-tool.png" alt="Delete Anchor Point Tool" class="tool-emoji" style="width:28px; height:28px; object-fit:contain;">
+	<span class="tool-name">Delete Anchor Point Tool</span></div>
+          <div class="tool-purpose"><strong>Purpose:</strong> Removes path points.</div>
+        </div>
+        <div class="tool-card">
+          <div class="tool-card-header">
+            <img src="Photoshop Tools/photoshop-convert-point-tool.png" alt="Convert Point Tool" class="tool-emoji" style="width:28px; height:28px; object-fit:contain;">
+	<span class="tool-name">Convert Point Tool</span></div>
+          <div class="tool-purpose"><strong>Purpose:</strong> Changes anchor point behavior.</div>
+        </div>
+      </div>
+
+      <!-- TYPE TOOLS -->
+      <div class="tool-category-header">TYPE TOOLS</div>
+      <div class="tool-cards-group">
+        <div class="tool-card">
+          <div class="tool-card-header">
+            <img src="Photoshop Tools/photoshop-horizontal-type-tool.png" alt="Horizontal Type Tool" class="tool-emoji" style="width:28px; height:28px; object-fit:contain;">
+	<span class="tool-name">Horizontal Type Tool</span><span class="tool-shortcut">T</span></div>
+          <div class="tool-purpose"><strong>Purpose:</strong> Adds horizontal text.</div>
+          <div class="tool-detail"><strong>Example:</strong> Poster headlines.</div>
+        </div>
+        <div class="tool-card">
+          <div class="tool-card-header">
+            <img src="Photoshop Tools/photoshop-vertical-type-tool.png" alt="Vertical Type Tool" class="tool-emoji" style="width:28px; height:28px; object-fit:contain;">
+	<span class="tool-name">Vertical Type Tool</span><span class="tool-shortcut">T</span></div>
+          <div class="tool-purpose"><strong>Purpose:</strong> Creates vertical text.</div>
+        </div>
+        <div class="tool-card">
+          <div class="tool-card-header">
+            <img src="Photoshop Tools/photoshop-vertical-type-mask-tool.png" alt="Vertical Type Mask Tool" class="tool-emoji" style="width:28px; height:28px; object-fit:contain;">
+	<span class="tool-name">Vertical Type Mask Tool</span><span class="tool-shortcut">T</span></div>
+          <div class="tool-purpose"><strong>Purpose:</strong> Creates text-shaped selections (vertical).</div>
+        </div>
+        <div class="tool-card">
+          <div class="tool-card-header">
+            <img src="Photoshop Tools/photoshop-horizontal-type-mask-tool.png" alt="Horizontal Type Mask Tool" class="tool-emoji" style="width:28px; height:28px; object-fit:contain;">
+	<span class="tool-name">Horizontal Type Mask Tool</span><span class="tool-shortcut">T</span></div>
+          <div class="tool-purpose"><strong>Purpose:</strong> Creates horizontal text selections.</div>
+        </div>
+      </div>
+
+      <!-- PATH SELECTION -->
+      <div class="tool-category-header">PATH SELECTION TOOLS</div>
+      <div class="tool-cards-group">
+        <div class="tool-card">
+          <div class="tool-card-header">
+            <img src="Photoshop Tools/photoshop-path-selection-tool.png" alt="Path Selection Tool" class="tool-emoji" style="width:28px; height:28px; object-fit:contain;">
+	<span class="tool-name">Path Selection Tool</span><span class="tool-shortcut">A</span></div>
+          <div class="tool-purpose"><strong>Purpose:</strong> Moves entire paths.</div>
+        </div>
+        <div class="tool-card">
+          <div class="tool-card-header">
+            <img src="Photoshop Tools/photoshop-direct-selection-tool.png" alt="Direct Selection Tool" class="tool-emoji" style="width:28px; height:28px; object-fit:contain;">
+	<span class="tool-name">Direct Selection Tool</span><span class="tool-shortcut">A</span></div>
+          <div class="tool-purpose"><strong>Purpose:</strong> Edits individual anchor points.</div>
+        </div>
+      </div>
+
+      <!-- SHAPE TOOLS -->
+      <div class="tool-category-header">SHAPE TOOLS</div>
+      <div class="tool-cards-group">
+        <div class="tool-card">
+          <div class="tool-card-header">
+            <img src="Photoshop Tools/photoshop-rectangle-tool.png" alt="Rectangle Tool" class="tool-emoji" style="width:28px; height:28px; object-fit:contain;">
+	<span class="tool-name">Rectangle Tool</span><span class="tool-shortcut">U</span></div>
+          <div class="tool-purpose"><strong>Purpose:</strong> Creates rectangular vector shapes.</div>
+        </div>
+        <div class="tool-card">
+          <div class="tool-card-header">
+            <img src="Photoshop Tools/photoshop-ellipse-tool.png" alt="Ellipse Tool" class="tool-emoji" style="width:28px; height:28px; object-fit:contain;">
+	<span class="tool-name">Ellipse Tool</span><span class="tool-shortcut">U</span></div>
+          <div class="tool-purpose"><strong>Purpose:</strong> Creates circles and ovals.</div>
+        </div>
+        <div class="tool-card">
+          <div class="tool-card-header">
+            <img src="Photoshop Tools/photoshop-polygon-tool.png" alt="Polygon Tool" class="tool-emoji" style="width:28px; height:28px; object-fit:contain;">
+	<span class="tool-name">Polygon Tool</span><span class="tool-shortcut">U</span></div>
+          <div class="tool-purpose"><strong>Purpose:</strong> Creates multi-sided shapes.</div>
+        </div>
+        <div class="tool-card">
+          <div class="tool-card-header">
+            <img src="Photoshop Tools/photoshop-line-tool.png" alt="Line Tool" class="tool-emoji" style="width:28px; height:28px; object-fit:contain;">
+	<span class="tool-name">Line Tool</span><span class="tool-shortcut">U</span></div>
+          <div class="tool-purpose"><strong>Purpose:</strong> Creates straight lines.</div>
+        </div>
+        <div class="tool-card">
+          <div class="tool-card-header">
+            <img src="Photoshop Tools/photoshop-custom-shape-tool.png" alt="Custom Shape Tool" class="tool-emoji" style="width:28px; height:28px; object-fit:contain;">
+	<span class="tool-name">Custom Shape Tool</span><span class="tool-shortcut">U</span></div>
+          <div class="tool-purpose"><strong>Purpose:</strong> Creates predefined custom shapes.</div>
+        </div>
+      </div>
+
+      <!-- NAVIGATION TOOLS -->
+      <div class="tool-category-header">NAVIGATION TOOLS</div>
+      <div class="tool-cards-group">
+        <div class="tool-card">
+          <div class="tool-card-header">
+            <img src="Photoshop Tools/photoshop-hand-tool.png" alt="Hand Tool" class="tool-emoji" style="width:28px; height:28px; object-fit:contain;">
+	<span class="tool-name">Hand Tool</span><span class="tool-shortcut">H</span></div>
+          <div class="tool-purpose"><strong>Purpose:</strong> Moves canvas view.</div>
+        </div>
+        <div class="tool-card">
+          <div class="tool-card-header">
+            <img src="Photoshop Tools/photoshop-rotate-view-tool.png" alt="Rotate View Tool" class="tool-emoji" style="width:28px; height:28px; object-fit:contain;">
+	<span class="tool-name">Rotate View Tool</span><span class="tool-shortcut">R</span></div>
+          <div class="tool-purpose"><strong>Purpose:</strong> Rotates canvas temporarily.</div>
+        </div>
+        <div class="tool-card">
+          <div class="tool-card-header">
+            <img src="Photoshop Tools/photoshop-zoom-tool.png" alt="Zoom Tool" class="tool-emoji" style="width:28px; height:28px; object-fit:contain;">
+	<span class="tool-name">Zoom Tool</span><span class="tool-shortcut">Z</span></div>
+          <div class="tool-purpose"><strong>Purpose:</strong> Zooms in and out.</div>
+          <div class="tool-detail"><strong>Pro Tip:</strong> Use Ctrl + Plus/Minus shortcuts.</div>
+        </div>
+      </div>
+
+    </div><!-- end chapter 8 -->
+
+    <div class="section-divider"></div>
+
+    <!-- ===== CHAPTER 9 ===== -->
+    <div class="chapter anchor" id="shortcuts">
+      <div class="chapter-header">
+        <span class="chapter-num">CH 09</span>
+        <h2 class="chapter-title">⌨️ Keyboard Shortcut Cheat Sheet</h2>
+      </div>
+      <div class="shortcut-grid">
+        <div class="shortcut-item"><span class="shortcut-action">Save</span><span class="kbd">Ctrl + S</span></div>
+        <div class="shortcut-item"><span class="shortcut-action">Undo</span><span class="kbd">Ctrl + Z</span></div>
+        <div class="shortcut-item"><span class="shortcut-action">Step Backward</span><span class="kbd">Ctrl + Alt + Z</span></div>
+        <div class="shortcut-item"><span class="shortcut-action">New File</span><span class="kbd">Ctrl + N</span></div>
+        <div class="shortcut-item"><span class="shortcut-action">Open File</span><span class="kbd">Ctrl + O</span></div>
+        <div class="shortcut-item"><span class="shortcut-action">Duplicate Layer</span><span class="kbd">Ctrl + J</span></div>
+        <div class="shortcut-item"><span class="shortcut-action">Free Transform</span><span class="kbd">Ctrl + T</span></div>
+        <div class="shortcut-item"><span class="shortcut-action">Deselect</span><span class="kbd">Ctrl + D</span></div>
+        <div class="shortcut-item"><span class="shortcut-action">Zoom In</span><span class="kbd">Ctrl + +</span></div>
+        <div class="shortcut-item"><span class="shortcut-action">Zoom Out</span><span class="kbd">Ctrl + -</span></div>
+        <div class="shortcut-item"><span class="shortcut-action">Brush Tool</span><span class="kbd">B</span></div>
+        <div class="shortcut-item"><span class="shortcut-action">Eraser Tool</span><span class="kbd">E</span></div>
+        <div class="shortcut-item"><span class="shortcut-action">Move Tool</span><span class="kbd">V</span></div>
+        <div class="shortcut-item"><span class="shortcut-action">Type Tool</span><span class="kbd">T</span></div>
+        <div class="shortcut-item"><span class="shortcut-action">Pen Tool</span><span class="kbd">P</span></div>
+      </div>
+    </div>
+
+    <div class="section-divider"></div>
+
+    <!-- ===== CHAPTER 10 ===== -->
+    <div class="chapter anchor" id="beginner-wf">
+      <div class="chapter-header">
+        <span class="chapter-num">CH 10</span>
+        <h2 class="chapter-title">🧭 Photoshop Beginner Workflow</h2>
+      </div>
+      <p>Recommended Beginner Workflow</p>
+      <div class="workflow-steps">
+        <div class="workflow-step"><div class="step-num">1</div><div class="step-content"><div class="step-title">Create new document</div></div></div>
+        <div class="workflow-step"><div class="step-num">2</div><div class="step-content"><div class="step-title">Import assets</div></div></div>
+        <div class="workflow-step"><div class="step-num">3</div><div class="step-content"><div class="step-title">Organize layers</div></div></div>
+        <div class="workflow-step"><div class="step-num">4</div><div class="step-content"><div class="step-title">Make selections</div></div></div>
+        <div class="workflow-step"><div class="step-num">5</div><div class="step-content"><div class="step-title">Apply masks</div></div></div>
+        <div class="workflow-step"><div class="step-num">6</div><div class="step-content"><div class="step-title">Add adjustments</div></div></div>
+        <div class="workflow-step"><div class="step-num">7</div><div class="step-content"><div class="step-title">Add typography</div></div></div>
+        <div class="workflow-step"><div class="step-num">8</div><div class="step-content"><div class="step-title">Export final image</div></div></div>
+      </div>
+      <div class="callout callout-tip">
+        <div class="callout-label">💡 Mentor Advice</div>
+        <p>Always work non-destructively.</p>
+      </div>
+    </div>
+
+    <div class="section-divider"></div>
+
+    <!-- ===== CHAPTER 11 ===== -->
+    <div class="chapter anchor" id="pro-wf">
+      <div class="chapter-header">
+        <span class="chapter-num">CH 11</span>
+        <h2 class="chapter-title">🏆 Professional Editing Workflow</h2>
+      </div>
+      <div class="stages-grid">
+        <div class="stage-card">
+          <span class="stage-num">Stage 1</span>
+          <div class="stage-title">Planning</div>
+          <ul>
+            <li>Understand project goal</li>
+            <li>Collect references</li>
+            <li>Create moodboard</li>
+          </ul>
+        </div>
+        <div class="stage-card">
+          <span class="stage-num">Stage 2</span>
+          <div class="stage-title">Editing</div>
+          <ul>
+            <li>Retouch image</li>
+            <li>Adjust lighting</li>
+            <li>Correct colors</li>
+            <li>Add effects</li>
+          </ul>
+        </div>
+        <div class="stage-card">
+          <span class="stage-num">Stage 3</span>
+          <div class="stage-title">Finalization</div>
+          <ul>
+            <li>Sharpen</li>
+            <li>Export optimized version</li>
+            <li>Backup PSD file</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="section-divider"></div>
+
+    <!-- ===== CHAPTER 12 ===== -->
+    <div class="chapter anchor" id="errors">
+      <div class="chapter-header">
+        <span class="chapter-num">CH 12</span>
+        <h2 class="chapter-title">⚠️ Common Beginner Errors</h2>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Mistake</th><th>Solution</th></tr></thead>
+          <tbody>
+            <tr><td>Editing original layer</td><td>Duplicate layer first</td></tr>
+            <tr><td>Overusing filters</td><td>Keep edits subtle</td></tr>
+            <tr><td>Poor layer naming</td><td>Use clear names</td></tr>
+            <tr><td>Low-resolution images</td><td>Use HD assets</td></tr>
+            <tr><td>Ignoring masks</td><td>Learn non-destructive workflow</td></tr>
+            <tr><td>Too many fonts</td><td>Use 2–3 fonts maximum</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="section-divider"></div>
+
+    <!-- ===== CHAPTER 13 ===== -->
+    <div class="chapter anchor" id="export">
+      <div class="chapter-header">
+        <span class="chapter-num">CH 13</span>
+        <h2 class="chapter-title">📤 Exporting Images Properly</h2>
+      </div>
+      <h3 class="section-title">Export Options</h3>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Format</th><th>Best For</th></tr></thead>
+          <tbody>
+            <tr><td>JPG</td><td>Social media</td></tr>
+            <tr><td>PNG</td><td>Transparent graphics</td></tr>
+            <tr><td>PDF</td><td>Printing</td></tr>
+            <tr><td>TIFF</td><td>High-quality printing</td></tr>
+            <tr><td>PSD</td><td>Editable projects</td></tr>
+            <tr><td>SVG</td><td>Vector graphics</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <h3 class="section-title">Export Workflow</h3>
+      <div class="workflow-steps">
+        <div class="workflow-step"><div class="step-num">1</div><div class="step-content"><div class="step-title">File → Export</div></div></div>
+        <div class="workflow-step"><div class="step-num">2</div><div class="step-content"><div class="step-title">Choose format</div></div></div>
+        <div class="workflow-step"><div class="step-num">3</div><div class="step-content"><div class="step-title">Select quality</div></div></div>
+        <div class="workflow-step"><div class="step-num">4</div><div class="step-content"><div class="step-title">Export</div></div></div>
+      </div>
+    </div>
+
+    <div class="section-divider"></div>
+
+    <!-- ===== CHAPTER 14 ===== -->
+    <div class="chapter anchor" id="formats">
+      <div class="chapter-header">
+        <span class="chapter-num">CH 14</span>
+        <h2 class="chapter-title">📁 File Formats Explained</h2>
+      </div>
+      <div class="format-grid">
+        <div class="format-card">
+          <span class="format-ext">PSD</span>
+          <div class="format-name">🧠 Photoshop Source</div>
+          <div class="format-desc">Photoshop editable project file.</div>
+        </div>
+        <div class="format-card">
+          <span class="format-ext">PNG</span>
+          <div class="format-name">🖼️ Portable Network Graphics</div>
+          <div class="format-desc">Supports transparency.</div>
+        </div>
+        <div class="format-card">
+          <span class="format-ext">JPG</span>
+          <div class="format-name">📸 JPEG Image</div>
+          <div class="format-desc">Compressed image format.</div>
+        </div>
+        <div class="format-card">
+          <span class="format-ext">TIFF</span>
+          <div class="format-name">🖨️ Tagged Image Format</div>
+          <div class="format-desc">High-quality print format.</div>
+        </div>
+        <div class="format-card">
+          <span class="format-ext">PDF</span>
+          <div class="format-name">📄 Portable Document</div>
+          <div class="format-desc">Portable document format.</div>
+        </div>
+        <div class="format-card">
+          <span class="format-ext">SVG</span>
+          <div class="format-name">🔷 Scalable Vector</div>
+          <div class="format-desc">Scalable vector graphics.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="section-divider"></div>
+
+    <!-- ===== CHAPTER 15 ===== -->
+    <div class="chapter anchor" id="exercises">
+      <div class="chapter-header">
+        <span class="chapter-num">CH 15</span>
+        <h2 class="chapter-title">🏋️ Recommended Practice Exercises</h2>
+      </div>
+      <p>Beginner Practice Tasks:</p>
+      <div class="practice-list">
+        <span class="practice-item">Remove image background</span>
+        <span class="practice-item">Create movie poster</span>
+        <span class="practice-item">Design Instagram post</span>
+        <span class="practice-item">Create YouTube thumbnail</span>
+        <span class="practice-item">Retouch portrait image</span>
+        <span class="practice-item">Create gradient wallpaper</span>
+        <span class="practice-item">Build mobile app mockup</span>
+      </div>
+    </div>
+
+    <div class="section-divider"></div>
+
+    <!-- ===== CHAPTER 16 ===== -->
+    <div class="chapter anchor" id="projects">
+      <div class="chapter-header">
+        <span class="chapter-num">CH 16</span>
+        <h2 class="chapter-title">🚀 Beginner Projects</h2>
+      </div>
+      <div class="projects-grid">
+        <div class="project-card">
+          <div class="project-name">Poster Design</div>
+          <div class="project-skill">Typography + Layout</div>
+        </div>
+        <div class="project-card">
+          <div class="project-name">Photo Retouching</div>
+          <div class="project-skill">Healing Tools</div>
+        </div>
+        <div class="project-card">
+          <div class="project-name">Social Media Post</div>
+          <div class="project-skill">Composition</div>
+        </div>
+        <div class="project-card">
+          <div class="project-name">Business Card</div>
+          <div class="project-skill">Alignment</div>
+        </div>
+        <div class="project-card">
+          <div class="project-name">Website Banner</div>
+          <div class="project-skill">Smart Objects</div>
+        </div>
+        <div class="project-card">
+          <div class="project-name">Product Advertisement</div>
+          <div class="project-skill">Masking + Effects</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="section-divider"></div>
+
+    <!-- ===== CHAPTER 17 ===== -->
+    <div class="chapter anchor" id="glossary">
+      <div class="chapter-header">
+        <span class="chapter-num">CH 17</span>
+        <h2 class="chapter-title">📖 Photoshop Terminologies Glossary</h2>
+      </div>
+      <div class="glossary-grid">
+        <div class="glossary-item"><div class="gloss-term">Raster</div><div class="gloss-def">Pixel-based image</div></div>
+        <div class="glossary-item"><div class="gloss-term">Vector</div><div class="gloss-def">Shape-based graphic</div></div>
+        <div class="glossary-item"><div class="gloss-term">Resolution</div><div class="gloss-def">Image clarity</div></div>
+        <div class="glossary-item"><div class="gloss-term">DPI</div><div class="gloss-def">Dots per inch</div></div>
+        <div class="glossary-item"><div class="gloss-term">Layer Mask</div><div class="gloss-def">Hides/reveals areas</div></div>
+        <div class="glossary-item"><div class="gloss-term">Opacity</div><div class="gloss-def">Transparency level</div></div>
+        <div class="glossary-item"><div class="gloss-term">Feather</div><div class="gloss-def">Soft selection edges</div></div>
+        <div class="glossary-item"><div class="gloss-term">Smart Object</div><div class="gloss-def">Non-destructive layer</div></div>
+        <div class="glossary-item"><div class="gloss-term">Clipping Mask</div><div class="gloss-def">Layer-based masking</div></div>
+        <div class="glossary-item"><div class="gloss-term">Blend Mode</div><div class="gloss-def">Layer interaction mode</div></div>
+      </div>
+    </div>
+
+    <div class="section-divider"></div>
+
+    <!-- ===== MINI QUIZ ===== -->
+    <div class="chapter anchor" id="quiz">
+      <div class="chapter-header">
+        <span class="chapter-num">QUIZ</span>
+        <h2 class="chapter-title">📝 Mini Quiz Section</h2>
+      </div>
+      <div class="quiz-card">
+        <h3>Quiz 1 — Basics</h3>
+        <div class="quiz-item"><div class="quiz-q-num">1</div><div class="quiz-q-text">Which tool is used to move layers?</div></div>
+        <div class="quiz-item"><div class="quiz-q-num">2</div><div class="quiz-q-text">What is the shortcut for Brush Tool?</div></div>
+        <div class="quiz-item"><div class="quiz-q-num">3</div><div class="quiz-q-text">Which format supports transparency?</div></div>
+        <div class="quiz-item"><div class="quiz-q-num">4</div><div class="quiz-q-text">What is a Smart Object?</div></div>
+      </div>
+    </div>
+
+    <div class="section-divider"></div>
+
+    <!-- ===== TRAINER NOTES ===== -->
+    <div class="chapter anchor" id="trainer">
+      <div class="chapter-header">
+        <span class="chapter-num">TRAINER</span>
+        <h2 class="chapter-title">🎓 Trainer Notes</h2>
+      </div>
+      <p>Mentor Advice for Beginners:</p>
+      <div class="mentor-grid">
+        <div class="mentor-item"><span class="check">✓</span> Practice daily for 30 minutes</div>
+        <div class="mentor-item"><span class="check">✓</span> Learn shortcuts early</div>
+        <div class="mentor-item"><span class="check">✓</span> Focus on layers and masks</div>
+        <div class="mentor-item"><span class="check">✓</span> Observe professional designs</div>
+        <div class="mentor-item"><span class="check">✓</span> Avoid over-editing</div>
+        <div class="mentor-item"><span class="check">✓</span> Keep project files organized</div>
+      </div>
+    </div>
+
+    <div class="section-divider"></div>
+
+    <!-- ===== LEARNING PATH ===== -->
+    <div class="chapter anchor" id="learning-path">
+      <div class="chapter-header">
+        <span class="chapter-num">PATH</span>
+        <h2 class="chapter-title">📌 Recommended Learning Path</h2>
+      </div>
+      <div class="week-grid">
+        <div class="week-card">
+          <div class="week-label">Week 1</div>
+          <div class="week-topics">Workspace + Layers + Selection Tools</div>
+        </div>
+        <div class="week-card">
+          <div class="week-label">Week 2</div>
+          <div class="week-topics">Brushes + Masking + Healing</div>
+        </div>
+        <div class="week-card">
+          <div class="week-label">Week 3</div>
+          <div class="week-topics">Typography + Shapes + Pen Tool</div>
+        </div>
+        <div class="week-card">
+          <div class="week-label">Week 4</div>
+          <div class="week-topics">Professional Compositions + Export Workflow</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="section-divider"></div>
+
+    <!-- ===== FINAL SUMMARY ===== -->
+    <div class="final-summary">
+      <h2>🏁 End of Handbook</h2>
+      <p>Adobe Photoshop is one of the most powerful creative tools in the world. Mastering Photoshop requires Practice, Patience, Observation, Creativity, and Workflow Discipline.</p>
+      <p>This handbook provides a complete beginner-to-intermediate foundation using professional mentor-style teaching methods. Continue practicing real-world projects to improve faster.</p>
+      <div class="final-tags">
+        <span class="final-tag ft1">Students</span>
+        <span class="final-tag ft2">Working Professionals</span>
+        <span class="final-tag ft3">Classroom Workshops</span>
+        <span class="final-tag ft4">Self-Learning Creators</span>
+        <span class="final-tag ft5">UI/UX Beginners</span>
+      </div>
+    </div>
+
+    <p style="text-align:center; color:var(--text-muted); font-family: 'Poppins', sans-serif; font-size:12px; padding-bottom: 40px;">
+      • Adobe Photoshop Beginner Master Handbook • Prepared By - Balaji Palani •<br>Copyrights © 2026 - All rights reserved.
+    </p>
+
+  </div><!-- end content -->
+</div><!-- end main -->
+
+</body>
+</html>
